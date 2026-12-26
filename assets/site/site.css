@@ -357,3 +357,18 @@ input::placeholder{color:#a9b0a4}
   .hero-actions .button,.hero-actions .text-link{font-size:.77rem}
   .hero-actions .button{padding-inline:.65rem}
 }
+
+/* Kit newsletter only: preserve AMPREX's original footer layout and keep the provider's branding. */
+.footer-kit .newsletter-heading{font-size:.95rem;font-weight:600;margin:0 0 .65rem;color:var(--ink)}
+.footer-kit .formkit-form[data-uid="910122e22f"]{width:100%;max-width:none;margin:0}
+.footer-kit .formkit-form[data-uid="910122e22f"] [data-style="clean"]{padding:0!important}
+.footer-kit .formkit-form[data-uid="910122e22f"] .formkit-fields{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:.4rem;margin:0!important}
+.footer-kit .formkit-form[data-uid="910122e22f"] .formkit-field,.footer-kit .formkit-form[data-uid="910122e22f"] .formkit-submit{margin:0!important;min-width:0}
+.footer-kit .formkit-form[data-uid="910122e22f"] input.formkit-input{background:var(--bg)!important;color:var(--ink)!important;border:1px solid #5d6858!important;border-radius:7px!important;min-height:52px;font:inherit;padding:.62rem .74rem}
+.footer-kit .formkit-form[data-uid="910122e22f"] .formkit-submit{background:var(--acid)!important;color:var(--bg)!important;border-radius:10px!important;font:600 .94rem Inter,Arial,sans-serif!important;min-height:52px}
+.footer-kit .formkit-form[data-uid="910122e22f"] .formkit-submit span{padding:.8rem 1.3rem!important;white-space:nowrap}
+.footer-kit .formkit-form[data-uid="910122e22f"] .formkit-input::placeholder{color:#a9b0a4!important}
+.footer-kit .formkit-form[data-uid="910122e22f"] .formkit-powered-by-convertkit[data-variant="dark"]{filter:invert(1)}
+.footer-kit .formkit-form[data-uid="910122e22f"] .formkit-input:focus-visible,.footer-kit .formkit-form[data-uid="910122e22f"] .formkit-submit:focus-visible{outline:2px solid var(--acid)!important;outline-offset:2px}
+.footer-kit:has(.formkit-form) .kit-fallback{display:none}
+@media(max-width:600px){.footer-kit .formkit-form[data-uid="910122e22f"] .formkit-fields{grid-template-columns:1fr}}
