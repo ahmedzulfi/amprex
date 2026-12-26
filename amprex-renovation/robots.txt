@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.amprexhq.com/sitemap.xml
