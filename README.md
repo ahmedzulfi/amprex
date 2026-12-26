@@ -1,25 +1,13 @@
-# Amprex - SaaS & Modern Digital Agency Website
+# AMPREX renovation marketing website
 
-Official website for Amprex, built with modern responsive web technologies, interactive animations, Framer components, and Vercel serverless contact APIs.
+Static pages generated from `site/content.js` and the shared layout in `site/build.js`. Edit those sources and run `node site/build.js` to regenerate the checked-in HTML, sitemap and robots file. Shared styles and the responsive WebP hero are in `assets/site/`. The site can be served without a frontend build step.
 
-## Features
-- **Modern Responsive Design**: Optimized for desktop, tablet, and mobile devices.
-- **Meta Pixel Tracking**: Integrated Meta Pixel tracking with custom `Lead` events for form submissions.
-- **Serverless Form Handling**: Secure Node.js contact and newsletter API with spam honeypot filters.
-- **SEO & Social Sharing**: Pre-configured OpenGraph tags and metadata across all pages.
+The homepage explains the offer. The Pilot page contains scope, eligibility and conditional offer terms. About explains who the agency works with and introduces founder Aseer Khan. The Resources menu links to the renovation blog and the Alpamayo case study. Contact collects pilot enquiries. Old generic articles, services and unrelated case studies have been retired. The original testimonial wording is stored in site/recommendations.json. The legacy performance-marketing URL redirects to The Pilot.
 
-## Project Structure
-- `index.html` - Homepage
-- `about/` - About Us page
-- `service/` - Services overview & individual service offerings
-- `case-study/` - Case studies and portfolio
-- `blog/` - Insights and blog articles
-- `contact/` - Contact page with inquiry form
-- `api/contact.js` - Serverless contact and newsletter submission endpoint
-- `assets/` - Stylesheets, fonts, media, and client-side scripts (`contact.js`, `socials.js`)
+The modern home images are design concepts, not photographs of client work.
 
 ## Deployment
-Configured for deployment on [Vercel](https://vercel.com).
+This repository deploys from its root through the existing Vercel project. The HTML is already built and the Node function is at /api/contact. The amprex-renovation/ directory preserves the separately reviewed copy. Use the existing SMTP settings and confirm CONTACT_EMAIL points to the agency inbox. Keep credentials out of Git. Verify the homepage and a test enquiry on the deployment URL. Vercel can roll back to the previous production deployment if needed.
 
 ## Form tracking
 
@@ -42,7 +30,7 @@ After deployment, use Events Manager Test Events to verify one contact `Lead`, a
 
 ## Google Analytics 4
 
-AMPREX Website uses measurement ID `G-3GP7PB10WQ` (web stream `16222242465`) owned by `hello.amprex@gmail.com`. All 28 exported pages load `assets/ga4.js` through their existing shared tracking script.
+AMPREX Website uses measurement ID `G-3GP7PB10WQ` (web stream `16222242465`) owned by `hello.amprex@gmail.com`. All generated pages load `assets/ga4.js` through their existing shared tracking script.
 
 Google Analytics loads only after the visitor chooses **Allow analytics**. **Reject analytics** keeps it disabled. The fixed **Analytics preferences** button allows withdrawal; choices expire after 180 days. These controls apply to GA4 only; the existing Meta integration is separate. Google advertising consent stays denied, Google Signals and ad personalization are disabled, and optional account data sharing is disabled.
 
@@ -54,6 +42,4 @@ Suggested campaign URL: `https://www.amprexhq.com/?utm_source=instagram&utm_medi
 
 ## Local verification
 
-Install dependencies with `npm ci`, then run `npm test` (or `node --test tests/*.test.js`). Tests cover delivery gating, event IDs, initialization guards, newsletter separation and exported-page links.
-
-For a local browser simulation, run `node tests/serve.js` and open `http://127.0.0.1:4173/contact`. This local-only server captures mail and Pixel calls without sending them externally. Use `fail@example.com` to simulate a delivery failure. It is a test server, not a production deployment command.
+Install the locked dependency with `npm ci` and run `node --test tests/*.test.js`. Start the local-only preview with `node tests/serve.js` and open http://127.0.0.1:4173/. Set `AMPREX_PREVIEW_PORT` to use a different port. The preview simulates delivery, captures Pixel calls locally and blocks external analytics requests. Use `fail@example.com` to simulate a delivery error. No mail or events are sent to production by the preview.

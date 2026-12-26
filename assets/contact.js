@@ -29,7 +29,7 @@
     var form = event.target;
     if (!form || form.tagName !== 'FORM') return;
     var contact = !!form.querySelector('textarea[name="Message"], textarea[name="message"]');
-    var newsletter = !contact && form.matches('form.framer-cx9ye5, footer form');
+    var newsletter = !contact && form.matches('form.framer-cx9ye5, form[data-newsletter]');
     if (!contact && !newsletter) return;
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -42,18 +42,27 @@
     }
     var formType = contact ? 'contact' : 'newsletter';
     var eventId = window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2);
+    var message = value(form, 'textarea[name="Message"], textarea[name="message"]');
+    if (form.matches('[data-pilot-form]')) {
+      message = [
+        'Company: ' + value(form, '[name="company"]'),
+        'Service area: ' + value(form, '[name="area"]'),
+        'Project type: ' + value(form, '[name="projectType"]'),
+        '', message
+      ].join('\n');
+    }
     var body = {
       name: value(form, '[name="Name"], [name="name"]'),
       email: email,
       phone: value(form, '[name="Phone number"], [name="Phone"], [name="phone"]'),
-      message: value(form, 'textarea[name="Message"], textarea[name="message"]'),
+      message: message,
       website: value(form, '[name="website"]'),
       formType: formType,
       eventId: eventId,
       metadata: { sourceUrl: location.origin + location.pathname, fbp: cookie('_fbp'), fbc: cookie('_fbc') }
     };
     var button = form.querySelector('button[type="submit"]');
-    var label = button && (button.querySelector('.framer-text') || button);
+    var label = button && (button.querySelector('[data-button-label], .framer-text') || button);
     var original = label ? label.textContent : '';
     pending.add(form);
     if (button) button.disabled = true;
@@ -84,7 +93,9 @@
     }
   }, true);
 
-  // --- NAVBAR ACTIVE HIGHLIGHT ---
+  if (document.querySelector('.top-inner')) return;
+
+  // Legacy Framer navbar support.
   function updateActiveNavLink() {
     var rawPath = window.location.pathname.replace(/\/index\.html$/, '') || '/';
     var path = rawPath.endsWith('/') ? rawPath : (rawPath + '/');
