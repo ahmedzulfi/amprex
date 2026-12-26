@@ -102,7 +102,7 @@
     control.textContent = 'Analytics preferences';
     control.style.cssText = 'position:fixed;bottom:12px;left:16px;z-index:2147483646;padding:8px 12px;border:1px solid #747966;border-radius:6px;background:#20221b;color:#fff;font:12px Arial,sans-serif;cursor:pointer';
     control.addEventListener('click', showChoices);
-    document.body.appendChild(control);
+    (document.getElementById('privacy-control') || document.body).appendChild(control);
     var choice = readChoice();
     if (choice === 'granted' || choice === 'denied') choose(choice);
     else showChoices();

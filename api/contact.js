@@ -148,7 +148,7 @@ module.exports = async function handler(req, res) {
               </tr>
               ` : ''}
             </table>
-            
+
             ${!isNewsletter ? `
             <div style="margin-top: 20px; padding: 16px; background-color: rgba(243, 255, 201, 0.05); border-radius: 8px; border: 1px solid rgba(243, 255, 201, 0.15);">
               <div style="color: #a9ad9b; font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 8px;">Message:</div>

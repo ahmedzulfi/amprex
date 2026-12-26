@@ -1,6 +1,121 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/service/data-driven-marketing/",
+      "destination": "/service/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/10-must-have-features-in-a-saas-platform/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-practices-for-keeping-your-data-secure/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/choosing-the-right-crm-for-your-b2b-sales-team/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-scale-your-b2b-sales-funnel-in-2026/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-use-analytics-to-make-smarter-decisions/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/smart-automation-in-modern-manufacturing/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/the-power-of-market-research-in-b2b-strategy/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/digital-transformation-for-retail/",
+      "destination": "/case-study/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/enterprise-resource-integration-for-a-manufacturing-firm/",
+      "destination": "/case-study/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/gotenderly/",
+      "destination": "/case-study/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/pfpavatars/",
+      "destination": "/case-study/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/saas-product-launch/",
+      "destination": "/case-study/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/strategic-digital-shift-for-a-b2b-consulting-agency/",
+      "destination": "/case-study/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/website-redesign-for-a-non-profit/",
+      "destination": "/case-study/",
+      "permanent": true
+    },
+    {
+      "source": "/service/b2b-website-design-development/",
+      "destination": "/service/",
+      "permanent": true
+    },
+    {
+      "source": "/service/crm-erp-integrations/",
+      "destination": "/service/",
+      "permanent": true
+    },
+    {
+      "source": "/service/custom-saas-solutions/",
+      "destination": "/service/",
+      "permanent": true
+    },
+    {
+      "source": "/service/enterprise-digital-strategy/",
+      "destination": "/service/",
+      "permanent": true
+    }
+  ],
   "headers": [
+    {
+      "source": "/assets/:file(tracking|contact|ga4|socials).js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/assets/site/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
     {
       "source": "/f2c-sw.js",
       "headers": [
@@ -11,15 +126,6 @@
         {
           "key": "Cache-Control",
           "value": "no-cache"
-        }
-      ]
-    },
-    {
-      "source": "/assets/:file(tracking|contact|socials).js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }

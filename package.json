@@ -2,9 +2,11 @@
   "name": "amprex-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Amprex SaaS development and marketing website",
+  "description": "AMPREX renovation marketing website",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "build:site": "node site/build.js",
+    "preview": "node tests/serve.js"
   },
   "dependencies": {
     "nodemailer": "^6.9.16"
