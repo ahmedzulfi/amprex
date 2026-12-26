@@ -39,6 +39,7 @@ function layout(page) {
   <script src="/assets/site/site.js" defer></script>
   <script src="/assets/tracking.js" defer></script>
   <script src="/assets/contact.js" defer></script>
+  <script src="/assets/site/newsletter.js" defer></script>
 </head>
 <body class="${page.className || ''}">
   <a class="skip" href="#main">Skip to content</a>
@@ -62,12 +63,11 @@ function layout(page) {
       <div><a href="/" class="brand" aria-label="AMPREX home"><img src="${icon}" width="30" height="30" alt="">AMPREX</a><p>Marketing for home service and renovation companies.</p><a href="mailto:hello.amprex@gmail.com">hello.amprex@gmail.com</a></div>
       <nav aria-label="Footer navigation">${nav.concat(resources).map(([href, name]) => link(href, name, page.path)).join('')}<a href="/contact/">Contact</a><a href="/legal-pages/privacy-policy/">Privacy policy</a><span id="privacy-control"></span></nav>
       <div class="footer-news">
-        <form data-newsletter action="/api/contact" method="post">
-          <label for="newsletter-email">Get Field Notes by email</label>
-          <div class="subscribe-row"><input id="newsletter-email" type="email" name="email" autocomplete="email" maxlength="254" placeholder="Email address" required><button class="button" type="submit">Subscribe</button></div>
-          <div hidden><label for="newsletter-hp">Leave this empty<input id="newsletter-hp" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <div class="amprex-form-status" role="status" aria-live="polite"></div>
-        </form>
+        <div class="footer-kit" aria-label="The Founder Marketing Note">
+          <p class="newsletter-heading">Get The Founder Marketing Note by email</p>
+          <script async data-uid="910122e22f" src="https://amprex.kit.com/910122e22f/index.js"></script>
+          <p class="kit-fallback"><a href="https://amprex.kit.com/2d820168a2?utm_source=amprex_website&amp;utm_medium=footer&amp;utm_campaign=founder_marketing_note">Subscribe to the newsletter</a></p>
+        </div>
       </div>
     </div>
     <div class="shell footnote"><span>AMPREX · Based in Pakistan, working worldwide</span><div class="socials">${socialLinks}</div></div>
